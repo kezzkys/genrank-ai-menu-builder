@@ -159,6 +159,8 @@ uvicorn app.main:app --reload --port 8000
 | `GENRANK_RATE_INTERVAL_SECONDS` | `2.05` | 실시간 요청 최소 간격(분당 30회 한도 대비) |
 | `GENRANK_DAILY_RESERVE` / `GENRANK_MONTHLY_RESERVE` | `40` / `400` | 잔량이 이 아래면 실시간 호출 중단 |
 
+- 로컬에서는 프로젝트 루트의 `.env` 파일, 배포 환경에서는 Secret File(`/etc/secrets/.env`)도 자동으로 읽습니다(이미 설정된 환경변수가 우선). 키는 어느 경우에도 코드·저장소에 커밋하지 않습니다.
+
 ---
 
 ## 프로젝트 구조

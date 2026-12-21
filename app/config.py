@@ -1,7 +1,8 @@
 """Runtime configuration for the AI 손님 메뉴판 빌더 server.
 
-Every setting can be overridden with an environment variable so the same
-code runs on a laptop, in Docker, or on a small PaaS instance.
+Every setting can be overridden with an environment variable (or a .env
+file) so the same code runs on a laptop, in Docker, or on a small PaaS
+instance.
 """
 from __future__ import annotations
 
@@ -9,6 +10,33 @@ import os
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+
+
+def _load_dotenv() -> None:
+    """Load KEY=VALUE pairs from a .env file without overriding real env vars.
+
+    Checks the project root (local development) and /etc/secrets/.env
+    (a Render Secret File mounted at deploy time).
+    """
+    for path in (ROOT_DIR / ".env", Path("/etc/secrets/.env")):
+        try:
+            if not path.is_file():
+                continue
+            for raw in path.read_text(encoding="utf-8").splitlines():
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                key = key.strip()
+                value = value.strip().strip('"').strip("'")
+                if key and key not in os.environ:
+                    os.environ[key] = value
+        except OSError:
+            continue
+
+
+_load_dotenv()
+
 DATA_DIR = Path(os.environ.get("AM_DATA_DIR", ROOT_DIR / "data"))
 SNAPSHOT_DIR = DATA_DIR / "snapshot"
 CACHE_DIR = Path(os.environ.get("AM_CACHE_DIR", DATA_DIR / "cache"))
