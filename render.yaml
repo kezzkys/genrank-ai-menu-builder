@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: genrank-ai-menu-builder
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: commit
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/healthz
+    envVars:
+      - key: GENRANK_API_KEY
+        sync: false

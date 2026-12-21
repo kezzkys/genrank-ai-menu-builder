@@ -1,0 +1,141 @@
+{
+  "source": "GenRank.com API v2",
+  "week_start": "2026-12-20",
+  "generated_at": "2026-12-21T07:17:11+00:00",
+  "methodology_version": "7.2",
+  "categories": [
+    "products-food-wine",
+    "products-food-spirits",
+    "products-food-beer",
+    "products-food-makgeolli",
+    "products-food-coffee",
+    "products-food-tea",
+    "places-cafes",
+    "services-restaurant-brands",
+    "places-dining",
+    "places-dining-korean",
+    "places-dining-western",
+    "places-dining-japanese",
+    "places-dining-chinese"
+  ],
+  "questions": {
+    "products-food-wine": "food-wine-best-red-wine",
+    "products-food-spirits": "food-spirits-best-highball",
+    "products-food-beer": "food-beer-best-general",
+    "products-food-makgeolli": "food-makgeolli-best-general",
+    "products-food-coffee": "coffee-brands-ko",
+    "products-food-tea": "food-tea-best-general",
+    "places-cafes": "cafes-best-general-3",
+    "services-restaurant-brands": "restaurant-brands-best-general-2",
+    "places-dining": "dining-best-date-dining",
+    "places-dining-korean": "korean-dining-franchises",
+    "places-dining-western": "western-dining-pasta",
+    "places-dining-japanese": "japanese-dining-ramen",
+    "places-dining-chinese": "chinese-dining-jjajangmyeon"
+  },
+  "models": [
+    {
+      "model_id": "openai/gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "weight": 0.25
+    },
+    {
+      "model_id": "serpapi/naver-ai-overview",
+      "name": "Naver AI Briefing",
+      "weight": 0.23
+    },
+    {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "weight": 0.19
+    },
+    {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "weight": 0.16
+    },
+    {
+      "model_id": "serpapi/google-ai-overview",
+      "name": "Google AI Overviews",
+      "weight": 0.09
+    },
+    {
+      "model_id": "serpapi/naver-ai-mode",
+      "name": "Naver AI Tab",
+      "weight": 0.08
+    }
+  ],
+  "entries": {
+    "categories__places-cafes__matrix__language=ko&limit=10": "categories__places-cafes__matrix__language=ko&limit=10.json",
+    "categories__places-cafes__questions__language=ko": "categories__places-cafes__questions__language=ko.json",
+    "categories__places-cafes__rankings__language=ko&limit=20": "categories__places-cafes__rankings__language=ko&limit=20.json",
+    "categories__places-dining-chinese__matrix__language=ko&limit=10": "categories__places-dining-chinese__matrix__language=ko&limit=10.json",
+    "categories__places-dining-chinese__questions__language=ko": "categories__places-dining-chinese__questions__language=ko.json",
+    "categories__places-dining-chinese__rankings__language=ko&limit=20": "categories__places-dining-chinese__rankings__language=ko&limit=20.json",
+    "categories__places-dining-japanese__matrix__language=ko&limit=10": "categories__places-dining-japanese__matrix__language=ko&limit=10.json",
+    "categories__places-dining-japanese__questions__language=ko": "categories__places-dining-japanese__questions__language=ko.json",
+    "categories__places-dining-japanese__rankings__language=ko&limit=20": "categories__places-dining-japanese__rankings__language=ko&limit=20.json",
+    "categories__places-dining-korean__matrix__language=ko&limit=10": "categories__places-dining-korean__matrix__language=ko&limit=10.json",
+    "categories__places-dining-korean__questions__language=ko": "categories__places-dining-korean__questions__language=ko.json",
+    "categories__places-dining-korean__rankings__language=ko&limit=20": "categories__places-dining-korean__rankings__language=ko&limit=20.json",
+    "categories__places-dining-western__matrix__language=ko&limit=10": "categories__places-dining-western__matrix__language=ko&limit=10.json",
+    "categories__places-dining-western__questions__language=ko": "categories__places-dining-western__questions__language=ko.json",
+    "categories__places-dining-western__rankings__language=ko&limit=20": "categories__places-dining-western__rankings__language=ko&limit=20.json",
+    "categories__places-dining__matrix__language=ko&limit=10": "categories__places-dining__matrix__language=ko&limit=10.json",
+    "categories__places-dining__questions__language=ko": "categories__places-dining__questions__language=ko.json",
+    "categories__places-dining__rankings__language=ko&limit=20": "categories__places-dining__rankings__language=ko&limit=20.json",
+    "categories__products-food-beer__matrix__language=ko&limit=10": "categories__products-food-beer__matrix__language=ko&limit=10.json",
+    "categories__products-food-beer__questions__language=ko": "categories__products-food-beer__questions__language=ko.json",
+    "categories__products-food-beer__rankings__language=ko&limit=20": "categories__products-food-beer__rankings__language=ko&limit=20.json",
+    "categories__products-food-coffee__matrix__language=ko&limit=10": "categories__products-food-coffee__matrix__language=ko&limit=10.json",
+    "categories__products-food-coffee__questions__language=ko": "categories__products-food-coffee__questions__language=ko.json",
+    "categories__products-food-coffee__rankings__language=ko&limit=20": "categories__products-food-coffee__rankings__language=ko&limit=20.json",
+    "categories__products-food-makgeolli__matrix__language=ko&limit=10": "categories__products-food-makgeolli__matrix__language=ko&limit=10.json",
+    "categories__products-food-makgeolli__questions__language=ko": "categories__products-food-makgeolli__questions__language=ko.json",
+    "categories__products-food-makgeolli__rankings__language=ko&limit=20": "categories__products-food-makgeolli__rankings__language=ko&limit=20.json",
+    "categories__products-food-spirits__matrix__language=ko&limit=10": "categories__products-food-spirits__matrix__language=ko&limit=10.json",
+    "categories__products-food-spirits__questions__language=ko": "categories__products-food-spirits__questions__language=ko.json",
+    "categories__products-food-spirits__rankings__language=ko&limit=20": "categories__products-food-spirits__rankings__language=ko&limit=20.json",
+    "categories__products-food-tea__matrix__language=ko&limit=10": "categories__products-food-tea__matrix__language=ko&limit=10.json",
+    "categories__products-food-tea__questions__language=ko": "categories__products-food-tea__questions__language=ko.json",
+    "categories__products-food-tea__rankings__language=ko&limit=20": "categories__products-food-tea__rankings__language=ko&limit=20.json",
+    "categories__products-food-wine__matrix__language=ko&limit=10": "categories__products-food-wine__matrix__language=ko&limit=10.json",
+    "categories__products-food-wine__questions__language=ko": "categories__products-food-wine__questions__language=ko.json",
+    "categories__products-food-wine__rankings__language=ko&limit=20": "categories__products-food-wine__rankings__language=ko&limit=20.json",
+    "categories__services-restaurant-brands__matrix__language=ko&limit=10": "categories__services-restaurant-brands__matrix__language=ko&limit=10.json",
+    "categories__services-restaurant-brands__questions__language=ko": "categories__services-restaurant-brands__questions__language=ko.json",
+    "categories__services-restaurant-brands__rankings__language=ko&limit=20": "categories__services-restaurant-brands__rankings__language=ko&limit=20.json",
+    "methodology__language=ko": "methodology__language=ko.json",
+    "models__language=ko": "models__language=ko.json",
+    "questions__cafes-best-general-3__results__language=ko": "questions__cafes-best-general-3__results__language=ko.json",
+    "questions__chinese-dining-jjajangmyeon__results__language=ko": "questions__chinese-dining-jjajangmyeon__results__language=ko.json",
+    "questions__coffee-brands-ko__results__language=ko": "questions__coffee-brands-ko__results__language=ko.json",
+    "questions__dining-best-date-dining__results__language=ko": "questions__dining-best-date-dining__results__language=ko.json",
+    "questions__food-beer-best-general__results__language=ko": "questions__food-beer-best-general__results__language=ko.json",
+    "questions__food-makgeolli-best-general__results__language=ko": "questions__food-makgeolli-best-general__results__language=ko.json",
+    "questions__food-spirits-best-highball__results__language=ko": "questions__food-spirits-best-highball__results__language=ko.json",
+    "questions__food-tea-best-general__results__language=ko": "questions__food-tea-best-general__results__language=ko.json",
+    "questions__food-wine-best-red-wine__results__language=ko": "questions__food-wine-best-red-wine__results__language=ko.json",
+    "questions__japanese-dining-ramen__results__language=ko": "questions__japanese-dining-ramen__results__language=ko.json",
+    "questions__korean-dining-franchises__results__language=ko": "questions__korean-dining-franchises__results__language=ko.json",
+    "questions__restaurant-brands-best-general-2__results__language=ko": "questions__restaurant-brands-best-general-2__results__language=ko.json",
+    "questions__western-dining-pasta__results__language=ko": "questions__western-dining-pasta__results__language=ko.json",
+    "runs__language=ko&weeks=2": "runs__language=ko&weeks=2.json"
+  },
+  "stats": {
+    "live_ok": 13,
+    "live_calls": 14,
+    "errors": 0,
+    "last_status_code": 200,
+    "last_error": null
+  },
+  "quota": {
+    "minute_limit": 30,
+    "minute_remaining": 23,
+    "day_limit": 1000,
+    "day_remaining": 901,
+    "month_limit": 10000,
+    "month_remaining": 9901,
+    "updated_at": "2026-12-21T07:17:11+00:00"
+  }
+}

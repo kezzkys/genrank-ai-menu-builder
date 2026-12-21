@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="우리 매장 메뉴의 원가·마진과 GenRank.com AI 추천 순위를 결합해 메뉴 포지션, 가격·세트 전략, 인쇄용 POP, 소개 문구를 한 번에 만드는 요식업 사장님 도구.">
+  <title>AI 손님 메뉴판 빌더 — 원가·마진 × GenRank.com AI 추천 순위</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%BD%EF%B8%8F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🍽️</div>
+        <div class="brand-text">
+          <h1 class="brand-name">AI 손님 메뉴판 빌더</h1>
+          <p class="brand-sub">매장 원가·마진 × <strong>GenRank.com</strong> AI 추천 순위</p>
+        </div>
+      </div>
+      <div class="status-chips" id="status-chips" aria-live="polite">
+        <span class="chip chip-loading">GenRank.com 데이터 불러오는 중…</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- 1. 매장 -->
+      <section class="panel" id="sec-store" aria-labelledby="h-store">
+        <div class="panel-head">
+          <span class="step">1</span>
+          <div>
+            <h2 id="h-store">매장 선택</h2>
+            <p class="panel-desc">프리셋 3종 중 하나를 눌러 바로 체험하거나, 내 매장 정보로 바꿔 보세요.</p>
+          </div>
+        </div>
+        <div class="preset-grid" id="preset-grid" role="group" aria-label="매장 프리셋"></div>
+        <details class="store-details" open>
+          <summary>매장 정보 직접 입력</summary>
+          <div class="store-form">
+            <label class="field"><span>매장명</span><input id="store-name" type="text" maxlength="40" autocomplete="off"></label>
+            <label class="field field-wide"><span>한 줄 소개</span><input id="store-tagline" type="text" maxlength="90" autocomplete="off"></label>
+            <label class="field"><span>업태</span><input id="store-type" type="text" maxlength="30" autocomplete="off"></label>
+            <label class="field"><span>지역</span><input id="store-region" type="text" maxlength="30" autocomplete="off"></label>
+            <label class="field"><span>목표 마진율(%)</span><input id="store-target" type="number" min="1" max="95" step="1" inputmode="numeric"></label>
+          </div>
+        </details>
+      </section>
+
+      <!-- 2. 메뉴 입력기 -->
+      <section class="panel" id="sec-menu" aria-labelledby="h-menu">
+        <div class="panel-head">
+          <span class="step">2</span>
+          <div>
+            <h2 id="h-menu">메뉴 &amp; 원가·마진 입력</h2>
+            <p class="panel-desc">메뉴명·분류·판매가·원가(또는 원가율)를 넣으면 마진과 GenRank 적합도를 계산합니다. 시그니처 메뉴는 체크하세요.</p>
+          </div>
+        </div>
+        <div class="menu-head" aria-hidden="true">
+          <span>메뉴명</span><span>분류</span><span>판매가(원)</span><span>원가(원)</span><span>원가율(%)</span><span>시그니처</span><span></span>
+        </div>
+        <div class="menu-list" id="menu-list"></div>
+        <div class="menu-footer">
+          <button type="button" class="btn ghost" id="add-item">＋ 메뉴 추가</button>
+          <span class="menu-summary" id="menu-summary" aria-live="polite"></span>
+          <button type="button" class="btn primary" id="analyze-btn">GenRank 데이터로 분석하기</button>
+        </div>
+      </section>
+
+      <!-- 3. 분석 -->
+      <section class="panel" id="sec-analysis" aria-labelledby="h-analysis">
+        <div class="panel-head">
+          <span class="step">3</span>
+          <div>
+            <h2 id="h-analysis">메뉴 포지션 매트릭스 &amp; 영업 전략</h2>
+            <p class="panel-desc">가로축은 마진율(매장 데이터), 세로축은 GenRank AI 추천 트렌드 적합도(앱 계산 지표)입니다.</p>
+          </div>
+        </div>
+
+        <div class="notice hidden" id="analysis-notice" role="status"></div>
+        <div class="kpi-row" id="kpi-row"></div>
+
+        <div class="matrix-layout">
+          <div class="card matrix-card">
+            <div class="card-title-row">
+              <h3>4분면 매트릭스</h3>
+              <div class="matrix-legend" id="matrix-legend"></div>
+            </div>
+            <div class="matrix-plot-wrap">
+              <div id="matrix-plot" class="matrix-plot"></div>
+            </div>
+            <div class="matrix-index" id="matrix-index"></div>
+          </div>
+          <div class="card priority-card">
+            <h3>이번 주 우선 액션</h3>
+            <div id="priority-actions"></div>
+            <h3 class="mt">세트 제안</h3>
+            <div id="set-suggestions"></div>
+          </div>
+        </div>
+
+        <div class="section-sub">
+          <h3>메뉴별 진단 &amp; 제안</h3>
+          <div class="filter-chips" id="quadrant-filters" role="group" aria-label="사분면 필터"></div>
+        </div>
+        <div class="item-cards" id="item-cards"></div>
+
+        <div class="section-sub">
+          <h3>GenRank.com 이번 주 데이터 <span class="sub-note">AI 손님 6곳이 실제로 꺼낸 이름</span></h3>
+        </div>
+        <div class="trend-panel" id="trend-panel"></div>
+      </section>
+
+      <!-- 4. 산출물 -->
+      <section class="panel" id="sec-output" aria-labelledby="h-output">
+        <div class="panel-head">
+          <span class="step">4</span>
+          <div>
+            <h2 id="h-output">매장 산출물</h2>
+            <p class="panel-desc">인쇄용 POP·테이블 텐트, 네이버 플레이스·배달앱·인스타그램 문구, 공유용 요약 카드를 한 번에 만듭니다.</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" id="output-tabs" aria-label="산출물 종류">
+          <button type="button" role="tab" class="tab active" data-tab="pop" aria-selected="true">🖨️ 인쇄용 POP</button>
+          <button type="button" role="tab" class="tab" data-tab="copy" aria-selected="false">📝 소개 문구</button>
+          <button type="button" role="tab" class="tab" data-tab="share" aria-selected="false">📤 요약 카드·공유</button>
+        </div>
+
+        <div class="tab-panel" id="tab-pop" role="tabpanel">
+          <div class="tab-toolbar">
+            <div class="segmented" role="group" aria-label="POP 규격">
+              <button type="button" class="seg active" data-format="a4">A4 포스터</button>
+              <button type="button" class="seg" data-format="a5">A5 테이블 텐트</button>
+            </div>
+            <button type="button" class="btn primary" id="print-btn">🖨️ 인쇄하기 / PDF 저장</button>
+          </div>
+          <p class="hint">인쇄 창에서 ‘배경 그래픽’을 켜면 색이 그대로 나옵니다. A5는 A4 용지에 두 장(앞·뒤)으로 인쇄해 반 접으면 테이블 텐트가 됩니다.</p>
+          <div class="pop-stage" id="pop-stage">
+            <div id="pop-preview" class="pop-preview"></div>
+          </div>
+        </div>
+
+        <div class="tab-panel hidden" id="tab-copy" role="tabpanel">
+          <div class="tabs small" id="copy-tabs" role="tablist" aria-label="문구 종류">
+            <button type="button" role="tab" class="tab active" data-copy="naver_place" aria-selected="true">네이버 플레이스</button>
+            <button type="button" role="tab" class="tab" data-copy="delivery_app" aria-selected="false">배달앱</button>
+            <button type="button" role="tab" class="tab" data-copy="instagram" aria-selected="false">인스타그램</button>
+          </div>
+          <div class="copy-box">
+            <label class="sr-only" for="copy-text">소개 문구</label>
+            <textarea id="copy-text" rows="12" readonly></textarea>
+            <div class="copy-side">
+              <button type="button" class="btn primary" id="copy-btn">📋 한 번에 복사</button>
+              <span class="char-count" id="copy-count"></span>
+              <p class="hint">문구에는 사용한 GenRank.com 측정 주와 출처가 함께 들어갑니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel hidden" id="tab-share" role="tabpanel">
+          <div class="share-layout">
+            <div class="share-canvas-wrap">
+              <canvas id="share-canvas" width="1080" height="1350" aria-label="결과 요약 카드 미리보기"></canvas>
+            </div>
+            <div class="share-side">
+              <h3>결과 요약 카드</h3>
+              <p class="hint">4:5 비율(1080×1350) 이미지로 저장하거나, 메뉴 구성을 그대로 담은 공유 링크를 복사할 수 있습니다.</p>
+              <div class="share-buttons">
+                <button type="button" class="btn primary" id="save-png-btn">🖼️ PNG 이미지 저장</button>
+                <button type="button" class="btn ghost" id="share-link-btn">🔗 공유 링크 복사</button>
+                <button type="button" class="btn ghost hidden" id="web-share-btn">📲 공유하기</button>
+              </div>
+              <div class="share-url" id="share-url" aria-live="polite"></div>
+              <div class="share-facts" id="share-facts"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-source">
+        <span id="footer-source">출처: GenRank.com</span>
+        <span class="dot">·</span>
+        <span id="footer-week"></span>
+        <span class="dot">·</span>
+        <span id="footer-method"></span>
+      </div>
+      <p class="footer-note">
+        GenRank.com의 AI 추천 순위는 품질·판매량 순위가 아닙니다. AI 트렌드 적합도·4분면·세트·가격 제안은 매장 데이터와 GenRank.com 공개 데이터를 결합해 이 앱이 계산한 의사결정 보조 지표입니다.
+        GenRank.com은 이 앱의 결과를 보증하지 않습니다.
+      </p>
+      <div class="footer-actions">
+        <button type="button" class="link-btn" id="status-detail-btn">GenRank 연결·한도 상태 보기</button>
+        <div class="status-detail hidden" id="status-detail" aria-live="polite"></div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="print-root" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+  "http_status_of_endpoint": 200,
+  "elapsed_sec": 6.8,
+  "checks": [
+    {
+      "endpoint": "/runs",
+      "label": "주별 실행 상태",
+      "http_status": 200,
+      "source": "live",
+      "week_start": null,
+      "ok": true
+    },
+    {
+      "endpoint": "/models",
+      "label": "AI 6곳 패널",
+      "http_status": 200,
+      "source": "live",
+      "week_start": null,
+      "ok": true
+    },
+    {
+      "endpoint": "/methodology",
+      "label": "방법론",
+      "http_status": 200,
+      "source": "live",
+      "week_start": null,
+      "ok": true
+    },
+    {
+      "endpoint": "/categories/products-food-wine/rankings",
+      "label": "와인 순위",
+      "http_status": 200,
+      "source": "live",
+      "week_start": "2026-12-20",
+      "ok": true
+    }
+  ],
+  "status": {
+    "base_url": "https://www.genrank.com/api/v2",
+    "api_version": "v2",
+    "language": "ko",
+    "key_present": true,
+    "mode": "live",
+    "live_ok": true,
+    "last_live_success_at": "2026-12-21T07:30:02+00:00",
+    "last_status_code": 200,
+    "last_error": null,
+    "quota": {
+      "day_limit": 1000,
+      "day_remaining": 885,
+      "month_limit": 10000,
+      "month_remaining": 9900,
+      "minute_limit": 30,
+      "minute_remaining": 28,
+      "updated_at": "2026-12-21T07:30:02+00:00"
+    },
+    "cache": {
+      "entries_in_memory": 4,
+      "ttl_seconds": 21600.0,
+      "rate_interval_seconds": 2.05
+    },
+    "stats": {
+      "live_calls": 4,
+      "live_ok": 4,
+      "cache_hits": 0,
+      "snapshot_fallbacks": 0,
+      "errors": 0
+    },
+    "snapshot": {
+      "week_start": "2026-12-20",
+      "generated_at": "2026-12-21T07:17:11+00:00",
+      "methodology_version": "7.2",
+      "entries": 55
+    }
+  }
+}
