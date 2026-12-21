@@ -4,6 +4,8 @@
 > 요식업 사장님·소믈리에·바텐더가 **이번 주 바로 영업에 쓰는** 메뉴판(4분면 포지션 · 가격/세트 전략 · 인쇄용 POP · 소개 문구 · 공유 카드)을 만드는 웹 도구.
 
 - 공모전: **GenRank.com 개발·영상 공모전 2027** (`C037`) · 개발 트랙 출품작 · 참가 번호 `0195` · 활동명 `btky`
+- **라이브 데모**: <https://genrank-ai-menu-builder.onrender.com> (Render 무료 인스턴스 · 로그인 없이 누구나 사용 · 15분 미사용 시 슬립, 첫 요청은 약 1분 소요)
+- **GitHub**: <https://github.com/kezzkys/genrank-ai-menu-builder>
 - 측정 주: **2026-52주** (`2026-12-20` 에디션) · 방법론 **v7.2** · 출처: **GenRank.com**
 - 스택: Python 3.12 · FastAPI · 바닐라 JS/CSS(빌드 없음) · httpx
 - 라이선스: MIT
@@ -40,6 +42,7 @@
 | 공유용 요약 카드 PNG (1080×1350) | [`docs/captures/ai-menu-builder-09-share-card.png`](docs/captures/ai-menu-builder-09-share-card.png) |
 | 모바일(390px) 화면 | [`12-mobile-home.png`](docs/captures/ai-menu-builder-12-mobile-home.png) · [`13-mobile-matrix.png`](docs/captures/ai-menu-builder-13-mobile-matrix.png) · [`13b-mobile-item-card.png`](docs/captures/ai-menu-builder-13b-mobile-item-card.png) · [`14b-mobile-pop-sheet.png`](docs/captures/ai-menu-builder-14b-mobile-pop-sheet.png) |
 | 실시간 API 검증 결과 | [`docs/captures/ai-menu-builder-live-verification.json`](docs/captures/ai-menu-builder-live-verification.json) |
+| **배포된 라이브 화면 (Render)** | [`docs/captures/ai-menu-builder-live-deploy-home.png`](docs/captures/ai-menu-builder-live-deploy-home.png) |
 
 ---
 
